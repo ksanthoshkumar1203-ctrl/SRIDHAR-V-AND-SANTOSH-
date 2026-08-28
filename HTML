@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Internship Skill Matcher</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 550px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px gray;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .radio-group {
+            margin-top: 8px;
+        }
+
+        .radio-group label {
+            display: inline;
+            font-weight: normal;
+            margin-right: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #eef4ff;
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Internship Skill Matcher</h1>
+
+    <label>Candidate Name</label>
+    <input type="text" id="name"
+           placeholder="Enter your name">
+
+    <label>10th Mark (%)</label>
+    <input type="number" id="mark10"
+           placeholder="Enter 10th mark">
+
+    <label>12th Mark (%)</label>
+    <input type="number" id="mark12"
+           placeholder="Enter 12th mark">
+
+    <label>College Name</label>
+    <input type="text" id="college"
+           placeholder="Enter college name">
+
+    <label>Skills</label>
+    <input type="text" id="skills"
+           placeholder="Example: Python, SQL, HTML">
+
+    <label>Hobby</label>
+    <input type="text" id="hobby"
+           placeholder="Enter your hobby">
+
+    <label>Sports Interested</label>
+
+    <div class="radio-group">
+
+        <input type="radio"
+               name="sports"
+               value="Yes">
+        <label>Yes</label>
+
+        <input type="radio"
+               name="sports"
+               value="No">
+        <label>No</label>
+
+    </div>
+
+    <label>Expected Salary (₹)</label>
+    <input type="number" id="salary"
+           placeholder="Enter expected salary">
+
+    <button onclick="findInternship()">
+        Find Internship
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+
+<script>
+
+function findInternship() {
+
+    let name =
+        document.getElementById("name").value;
+
+    let mark10 =
+        document.getElementById("mark10").value;
+
+    let mark12 =
+        document.getElementById("mark12").value;
+
+    let college =
+        document.getElementById("college").value;
+
+    let skills =
+        document.getElementById("skills").value.toLowerCase();
+
+    let hobby =
+        document.getElementById("hobby").value;
+
+    let salary =
+        document.getElementById("salary").value;
+
+    let sportsOption =
+        document.querySelector(
+            'input[name="sports"]:checked'
+        );
+
+    let sports =
+        sportsOption ? sportsOption.value : "Not Selected";
+
+
+    /* Internship Matching */
+
+    let internship;
+    let match;
+
+    if (skills.includes("python") &&
+        skills.includes("sql")) {
+
+        internship = "Data Analyst Internship";
+        match = 90;
+
+    }
+
+    else if (skills.includes("python")) {
+
+        internship = "Python Developer Internship";
+        match = 80;
+
+    }
+
+    else if (skills.includes("html") &&
+             skills.includes("css")) {
+
+        internship = "Web Developer Internship";
+        match = 85;
+
+    }
+
+    else if (skills.includes("java")) {
+
+        internship = "Java Developer Internship";
+        match = 75;
+
+    }
+
+    else {
+
+        internship = "General IT Internship";
+        match = 50;
+
+    }
+
+
+    /* Display Result */
+
+    let result =
+        document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML =
+
+        "<h2>Candidate Details</h2>" +
+
+        "<p><b>Name:</b> " +
+        name + "</p>" +
+
+        "<p><b>10th Mark:</b> " +
+        mark10 + "%</p>" +
+
+        "<p><b>12th Mark:</b> " +
+        mark12 + "%</p>" +
+
+        "<p><b>College:</b> " +
+        college + "</p>" +
+
+        "<p><b>Skills:</b> " +
+        skills + "</p>" +
+
+        "<p><b>Hobby:</b> " +
+        hobby + "</p>" +
+
+        "<p><b>Sports Interested:</b> " +
+        sports + "</p>" +
+
+        "<p><b>Expected Salary:</b> ₹" +
+        salary + "</p>" +
+
+        "<hr>" +
+
+        "<h2>Internship Match</h2>" +
+
+        "<p><b>Recommended Internship:</b> " +
+        internship + "</p>" +
+
+        "<p><b>Skill Match:</b> " +
+        match + "%</p>";
+}
+
+</script>
+
+</body>
+</html>
